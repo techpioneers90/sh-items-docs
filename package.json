@@ -1,0 +1,13 @@
+{
+  "name": "shofy-theme-docs",
+  "private": true,
+  "description": "Shofy theme usage guide tooling",
+  "scripts": {
+    "serve": "npx --yes http-server -p 5599 -c-1",
+    "build-settings": "node scripts/build-feature-settings.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6"
+  }
+}

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دليل ثيم شوفاي | Shofy Theme Guide</title>
+  <meta name="description" content="دليل ثيم شوفاي: عناصر الصفحة الرئيسية ومزايا التخصيص، مع الأسماء بالعربي والإنجليزي ومكان كل إعداد ومقاسات الصور.">
+  <link rel="shortcut icon" href="assets/images/favicon.png" type="image/x-icon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("shofy-docs-theme");
+        var mode = saved === "light" || saved === "dark" || saved === "system" ? saved : "system";
+        var dark = mode === "dark" || (mode === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme-mode", mode);
+        document.documentElement.style.colorScheme = dark ? "dark" : "light";
+      } catch (e) {}
+    })();
+  </script>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="#sections-panel">
+        <img class="logo logo--light" src="assets/images/logo.png" alt="Shofy">
+        <img class="logo logo--dark" src="assets/images/logo-white.png" alt="Shofy">
+        <span data-i18n="brand"></span>
+      </a>
+
+      <nav class="tabs" aria-label="Guide sections">
+        <button class="tab is-active" type="button" data-tab="sections" id="tab-sections"></button>
+        <button class="tab" type="button" data-tab="custom" id="tab-custom"></button>
+      </nav>
+
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
+        <input id="search" type="search" autocomplete="off">
+      </label>
+
+      <div class="top-actions">
+        <div class="theme" id="theme">
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu">
+            <span id="theme-icon" aria-hidden="true"></span>
+          </button>
+          <div class="theme-menu" id="theme-menu" role="menu" hidden>
+            <button type="button" role="menuitemradio" data-theme-mode="system"></button>
+            <button type="button" role="menuitemradio" data-theme-mode="light"></button>
+            <button type="button" role="menuitemradio" data-theme-mode="dark"></button>
+          </div>
+        </div>
+        <button id="lang-toggle" class="lang-toggle" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
+          <span id="lang-label"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="intro">
+    <div class="intro__inner">
+      <div class="intro__copy">
+        <p class="intro__eyebrow" data-i18n="eyebrow"></p>
+        <h1 data-i18n="title"></h1>
+        <p class="intro__lead" data-i18n="lead"></p>
+      </div>
+      <div class="intro__actions">
+        <button class="sizes-open" type="button" id="sizes-open">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6M7 17h8"/></svg>
+          <span class="sizes-open__text">
+            <strong id="sizes-open-label"></strong>
+            <small id="sizes-open-hint"></small>
+          </span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="start" id="start-guide" hidden>
+    <div class="start__head">
+      <h2 data-i18n="startTitle"></h2>
+      <button class="start__dismiss" type="button" id="start-dismiss"></button>
+    </div>
+    <ol class="start__steps" id="start-steps"></ol>
+  </section>
+
+  <div class="recent" id="recent" hidden>
+    <p class="recent__title" id="recent-title"></p>
+    <div class="recent__list" id="recent-list"></div>
+  </div>
+
+  <div class="shell">
+    <aside class="index is-open" id="index"></aside>
+
+    <main class="content">
+      <div class="content__bar">
+        <span id="result-count" class="result-count"></span>
+        <button class="index-toggle" type="button" id="index-toggle" aria-expanded="true" aria-controls="index"></button>
+      </div>
+
+      <div id="cross-hit" class="cross-hit" hidden role="status" aria-live="polite"></div>
+
+      <section id="sections-panel" class="panel">
+        <div class="how-to" id="add-section">
+          <h2 data-i18n="addTitle"></h2>
+          <ol id="add-steps"></ol>
+        </div>
+        <details class="tips">
+          <summary id="tips-title"></summary>
+          <ul id="tips-list" class="tips__list"></ul>
+        </details>
+        <div id="sections"></div>
+      </section>
+
+      <section id="custom-panel" class="panel" hidden>
+        <p class="panel__note" data-i18n="customNote"></p>
+        <div id="features"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <div class="footer__brand">
+        <img class="logo logo--light" src="assets/images/logo.png" alt="Shofy">
+        <img class="logo logo--dark" src="assets/images/logo-white.png" alt="Shofy">
+        <p data-i18n="footerLead"></p>
+      </div>
+      <nav class="footer__links" aria-label="Theme links">
+        <a class="footer__btn footer__btn--preview" href="https://72djzk.dev.zid.store/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span data-i18n="previewLink"></span>
+        </a>
+        <a class="footer__btn footer__btn--buy" href="https://dashboard.zid.sa/ar-sa/stores/639800/channels/online-store/themes/4b0a29b7-5e75-401f-aee7-ee3316820b26" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h15l-1.4 8.2A2 2 0 0 1 17.6 17H9.2a2 2 0 0 1-2-1.6L5.2 4H2"/><circle cx="10" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg>
+          <span data-i18n="buyLink"></span>
+        </a>
+        <a class="footer__btn footer__btn--wa" href="https://wa.me/201508155782" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.38-1.4a10 10 0 0 0 4.66 1.18h.01c5.46 0 9.89-4.4 9.89-9.84C21.94 6.4 17.5 2 12.04 2Zm5.76 13.98c-.24.68-1.4 1.25-1.94 1.33-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.93-4.36-.14-.19-1.15-1.53-1.15-2.92s.73-2.07.99-2.35c.24-.27.53-.34.71-.34h.51c.16 0 .38-.06.6.46.24.58.8 2 .87 2.14.07.15.12.32.02.51-.1.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.28.29-.12.56.16.27.71 1.17 1.53 1.9 1.05.93 1.94 1.22 2.21 1.36.27.14.43.12.59-.07.16-.19.68-.79.86-1.06.18-.27.36-.22.6-.13.24.09 1.54.73 1.8.86.27.13.44.2.51.31.07.11.07.64-.17 1.32Z"/></svg>
+          <span class="footer__btn-text">
+            <span data-i18n="supportLink"></span>
+            <bdi dir="ltr">+20 15 08155782</bdi>
+          </span>
+        </a>
+      </nav>
+    </div>
+    <div class="footer__base">
+      <p data-i18n="footer"></p>
+    </div>
+  </footer>
+
+  <button class="to-top" type="button" id="to-top" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+  </button>
+
+  <div id="sizes-sheet" class="sizes-sheet" hidden>
+    <div class="sizes-sheet__panel" role="dialog" aria-modal="true" aria-labelledby="sizes-title">
+      <header class="sizes-sheet__head">
+        <div>
+          <h2 id="sizes-title"></h2>
+          <p id="sizes-lead"></p>
+        </div>
+        <div class="sizes-sheet__actions">
+          <button type="button" id="sizes-print"></button>
+          <button type="button" id="sizes-download"></button>
+          <button type="button" id="sizes-close" class="sizes-sheet__close"></button>
+        </div>
+      </header>
+      <div class="sizes-sheet__body" id="sizes-body"></div>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" hidden>
+    <button class="lightbox__close" type="button">&times;</button>
+    <figure>
+      <img id="lightbox-img" class="lightbox__img" src="" alt="">
+      <figcaption>
+        <strong id="lightbox-title"></strong>
+        <span id="lightbox-alt"></span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <script src="assets/js/sections-data.js"></script>
+  <script src="assets/js/features-data.js"></script>
+  <script src="assets/js/feature-settings.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+
+</html>
